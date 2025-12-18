@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact Flex University</title>
+
+  <style>
+    body {
+      background: #6A0DAD;
+      color: black;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      transition: background 0.3s;
+    }
+    body.light-mode {
+      background: white;
+    }
+    #modeBtn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px;
+      cursor: pointer;
+    }
+    #donateBtn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .nav-buttons {
+      margin-top: 60px;
+    }
+    .nav-buttons button {
+      margin: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+    #modalBackdrop {
+      display: none;
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.8);
+    }
+    #modalBox {
+      background: white;
+      padding: 20px;
+      margin: 100px auto;
+      width: 300px;
+    }
+  </style>
+</head>
+
+<body>
+
+<button id="modeBtn" onclick="toggleMode()">🌙 Dark Mode</button>
+<button id="donateBtn" onclick="openModal()">Donate to Flex!</button>
+
+<h1>Flex University</h1>
+
+<div class="nav-buttons">
+  <a href="/"><button>Home</button></a>
+</div>
+
+<h2>Contact Us</h2>
+
+<p>
+  If you have questions or need more information,
+  please contact Flex University.
+</p>
+
+<p>
+  Email: <strong>flexuniversity@gmail.com</strong>
+</p>
+
+<div id="modalBackdrop" onclick="closeModal(event)">
+  <div id="modalBox">
+    <p>https://flexuniversity.com/donate</p>
+    <p>All donations are appreciated!</p>
+  </div>
+</div>
+
+<script>
+  function toggleMode() {
+    document.body.classList.toggle("light-mode");
+    document.getElementById("modeBtn").innerText =
+      document.body.classList.contains("light-mode")
+      ? "☀️ Light Mode"
+      : "🌙 Dark Mode";
+  }
+
+  function openModal() {
+    document.getElementById("modalBackdrop").style.display = "block";
+  }
+
+  function closeModal(event) {
+    if (event.target.id === "modalBackdrop") {
+      document.getElementById("modalBackdrop").style.display = "none";
+    }
+  }
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Flex University</title>
+  <style>
+    body {
+      background: #6A0DAD; /* purple for dark mode */
+      color: black;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+    body.light-mode {
+      background: white;
+      color: black;
+    }
+    #modeBtn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #e0e0e0;
+      transition: transform 0.2s;
+    }
+    #modeBtn:hover {
+      transform: scale(1.1);
+    }
+    #donateBtn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 10px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #e0e0e0;
+      transition: transform 0.2s;
+    }
+    #donateBtn:hover {
+      transform: scale(1.1);
+    }
+    .nav-buttons {
+      margin-top: 60px;
+    }
+    .nav-buttons button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background-color: #d3d3d3;
+      transition: transform 0.2s;
+    }
+    .nav-buttons button:hover {
+      transform: scale(1.1);
+    }
+    .description {
+      max-width: 700px;
+      margin: 30px auto;
+      line-height: 1.5;
+    }
+    #modalBackdrop {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.8);
+    }
+    #modalBox {
+      background: #f6f6f6;
+      color: black;
+      padding: 2em 1.5em;
+      border-radius: 20px;
+      max-width: 350px;
+      margin: 100px auto;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="toggleMode()" id="modeBtn">🌙 Dark Mode</button>
+  <button onclick="openModal()" id="donateBtn">Donate to Flex!</button>
+
+  <h1>Flex University</h1>
+
+  <!-- ✅ Image added (nothing else changed) -->
+  <img
+    src="https://www.stantec.com/content/dam/stantec/images/projects/0132/kettering-university-learning-commons-208792.jpg"
+    alt="Flex University Campus"
+    width="700"
+  >
+
+  <div class="description">
+    <p>
+      Flex University in Los Angeles is where academic rigor meets championship-level athletics,
+      offering students a truly dynamic experience. Home of the Flexers, this D1 powerhouse competes
+      fiercely in soccer, football, and basketball. Beyond the courts and fields, Flex is renowned for
+      its academic excellence, featuring highly prestigious STEM programs that drive innovation and
+      an amazing School of Arts that nurtures creative talent. Flex University shapes well-rounded
+      individuals ready to excel in every arena of life!
+    </p>
+  </div>
+
+<div class="nav-buttons">
+    <a href="/"><button>Home</button></a>
+    <a href="/services"><button>Services</button></a>
+    <a href="/about"><button>About</button></a>
+    <a href="/contacts"><button>Contacts</button></a>
+  </div>
+
+  <p id="demo"></p>
+
+  <!-- ✅ Added simple form (nothing else changed) -->
+  <h2>Enter Your Name</h2>
+  <form id="myForm">
+    <input type="text" id="nameInput" placeholder="Your name">
+    <input type="submit" value="Submit">
+  </form>
+  <p id="result"></p>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" onclick="closeModal(event)">
+    <div id="modalBox">
+      <p>https://flexuniversity.com/donate</p>
+      <p>All donations are appreciated!</p>
+    </div>
+  </div>
+
+  <script>
+    // dark mode + event handler
+    function toggleMode() {
+      document.body.classList.toggle('light-mode');
+      const btn = document.getElementById("modeBtn");
+      if (document.body.classList.contains('light-mode')) {
+        btn.innerText = "☀️ Light Mode";
+      } else {
+        btn.innerText = "🌙 Dark Mode";
+      }
+    }
+
+    // button clicker (Home)
+    function showMessage() {
+      document.getElementById("demo").innerHTML = "Welcome to Flex University!";
+    }
+
+    // modal
+    function openModal() {
+      document.getElementById('modalBackdrop').style.display = 'block';
+    }
+    function closeModal(event) {
+      if (event.target.id === 'modalBackdrop') {
+        document.getElementById('modalBackdrop').style.display = 'none';
+      }
+    }
+
+    // ✅ Form submission
+    document.getElementById("myForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      let name = document.getElementById("nameInput").value;
+      document.getElementById("result").innerHTML = "Submitted, " + name + "!";
+    });
+  </script>
+</body>
+</html>
